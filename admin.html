@@ -12,47 +12,45 @@
   <!-- CSS KHUSUS MESIN THERMAL 58MM: PORTRAIT, TEPAT 1 HALAMAN, TENGAH & ATAS -->
  <style>
     @media print {
-      @page {
-        size: 58mm 35mm portrait;
-        margin: 0mm !important;
-      }
-      html, body {
-        width: 100% !important;
-        height: auto !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        background: #ffffff !important;
-        overflow: hidden !important;
-      }
-      #login-screen,
-      #edit-modal,
-      #admin-content {
-        display: none !important;
-      }
-      #thermal-print-area {
-        display: block !important;
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        background: #ffffff !important;
-      }
-      #thermal-print-area canvas {
-        display: none !important;
-      }
-      #thermal-print-area img {
-  display: block !important;
-  position: static !important;
-  margin: 0 auto !important;
-  margin-top: 0mm !important;
-  width: 18mm !important;
-  height: 18mm !important;
-  filter: contrast(250%) brightness(55%) !important;
-  -webkit-print-color-adjust: exact !important;
-  print-color-adjust: exact !important;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
+  @page {
+    size: 58mm auto;
+    margin: 0mm !important;
+  }
+  html, body {
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+  #login-screen,
+  #edit-modal,
+  #admin-content {
+    display: none !important;
+  }
+  #thermal-print-area {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+  #thermal-print-area canvas {
+    display: none !important;
+  }
+  #thermal-print-area img {
+    display: block !important;
+    position: static !important;
+    margin: 0 auto !important;
+    width: 20mm !important;
+    height: 20mm !important;
+    filter: contrast(250%) brightness(55%) !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
 }
-    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen">
