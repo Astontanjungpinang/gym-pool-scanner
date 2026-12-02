@@ -31,9 +31,7 @@
       }
       #thermal-print-area {
         display: block !important;
-        position: relative !important;
         width: 100% !important;
-        height: 25mm !important;
         margin: 0 !important;
         padding: 0 !important;
         background: #ffffff !important;
@@ -43,13 +41,11 @@
       }
       #thermal-print-area img {
         display: block !important;
-        position: fixed !important;
-        top: 1.5mm !important;
-        left: 50% !important;
-        transform: translateX(-50%) !important;
+        position: static !important;
+        margin: 0 auto !important;
+        margin-top: -1mm !important; /* Coba -1mm atau -2mm untuk menaikkan posisi */
         width: 22mm !important;
         height: 22mm !important;
-        margin: 0 !important;
         filter: contrast(250%) brightness(55%) !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
