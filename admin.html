@@ -794,14 +794,13 @@
       printArea.innerHTML = "";
       
       new QRCode(printArea, {
-        text: qrToken,
-        width: 200,
-        height: 200,
-        colorDark: "#000000",
-        colorLight: "#ffffff",
-        correctLevel: QRCode.CorrectLevel.H
-      });
-
+  text: qrToken,
+  width: 180,
+  height: 180,
+  colorDark: "#000000",
+  colorLight: "#ffffff",
+  correctLevel: QRCode.CorrectLevel.H
+});
       setTimeout(() => {
         window.print();
       }, 350);
