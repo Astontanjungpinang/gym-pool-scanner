@@ -11,48 +11,46 @@
   
   <!-- CSS KHUSUS MESIN THERMAL 58MM: PORTRAIT, TEPAT 1 HALAMAN, TENGAH & ATAS -->
   <style>
-    @media print {
-      @page {
-        size: 58mm 80mm portrait; /* Tinggi (80mm) lebih besar dari lebar (58mm) + kunci portrait */
-        margin: 0mm !important;
-      }
-      html, body {
-        width: 58mm !important;
-        height: auto !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        background: #ffffff !important;
-        overflow: hidden !important;
-      }
-      #login-screen,
-      #edit-modal,
-      #admin-content {
-        display: none !important;
-      }
-      #thermal-print-area {
-        display: flex !important;
-        width: 58mm !important;
-        justify-content: center !important;
-        align-items: flex-start !important;
-        padding-top: 2mm !important;
-        margin: 0 !important;
-        background: #ffffff !important;
-      }
-      #thermal-print-area canvas {
-        display: none !important;
-      }
-      #thermal-print-area img {
-        display: block !important;
-        width: 22mm !important;
-        height: 22mm !important;
-        margin: 0 auto !important;
-        image-rendering: -moz-crisp-edges;
-        image-rendering: -webkit-crisp-edges;
-        image-rendering: pixelated;
-        image-rendering: crisp-edges;
-      }
+  @media print {
+    @page {
+      size: 58mm 35mm portrait;
+      margin: 0mm !important;
     }
-  </style>
+    html, body {
+      width: 48mm !important;
+      height: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #ffffff !important;
+      overflow: hidden !important;
+    }
+    #login-screen,
+    #edit-modal,
+    #admin-content {
+      display: none !important;
+    }
+    #thermal-print-area {
+      display: block !important;
+      width: 48mm !important;
+      padding-top: 2mm !important;
+      padding-bottom: 1mm !important;
+      margin: 0 auto !important;
+      background: #ffffff !important;
+      text-align: center !important;
+    }
+    #thermal-print-area canvas {
+      display: none !important;
+    }
+    #thermal-print-area img {
+      display: block !important;
+      width: 22mm !important;
+      height: 22mm !important;
+      margin: 0 auto !important;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+  }
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen">
 
