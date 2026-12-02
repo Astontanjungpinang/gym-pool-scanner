@@ -39,17 +39,17 @@
     display: none !important;
   }
   #thermal-print-area img {
-    display: block !important;
-    position: static !important;
-    margin: 0 auto !important;
-    width: 20mm !important;
-    height: 20mm !important;
-    filter: contrast(250%) brightness(55%) !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-    image-rendering: pixelated;
-    image-rendering: crisp-edges;
-  }
+  display: block !important;
+  position: static !important;
+  margin: 0 auto !important;
+  width: 18mm !important;
+  height: 18mm !important;
+  background: #ffffff !important;
+  filter: contrast(150%) !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+  image-rendering: crisp-edges;
+}
 }
   </style>
 </head>
@@ -795,11 +795,11 @@
       
       new QRCode(printArea, {
   text: qrToken,
-  width: 180,
-  height: 180,
+  width: 240,
+  height: 240,
   colorDark: "#000000",
   colorLight: "#ffffff",
-  correctLevel: QRCode.CorrectLevel.H
+  correctLevel: QRCode.CorrectLevel.M
 });
       setTimeout(() => {
         window.print();
