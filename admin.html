@@ -33,7 +33,7 @@
         display: block !important;
         position: relative !important;
         width: 100% !important;
-        height: 28mm !important;
+        height: 32mm !important;
         margin: 0 !important;
         padding: 0 !important;
         background: #ffffff !important;
@@ -44,12 +44,15 @@
       #thermal-print-area img {
         display: block !important;
         position: fixed !important;
-        top: 2mm !important;
+        top: 4.5mm !important;
         left: 50% !important;
         transform: translateX(-50%) !important;
         width: 22mm !important;
         height: 22mm !important;
         margin: 0 !important;
+        filter: contrast(250%) brightness(55%) !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
         image-rendering: pixelated;
         image-rendering: crisp-edges;
       }
