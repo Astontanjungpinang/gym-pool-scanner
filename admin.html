@@ -298,7 +298,16 @@
         </div>
 
         <!-- Baris Filter Pencarian Log Kehadiran -->
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mb-4 bg-slate-50 p-3 rounded-lg border border-slate-200">
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3 mb-4 bg-slate-50 p-3 rounded-lg border border-slate-200">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Mode Tampilan Log</label>
+            <select id="filter-log-harian" onchange="handleLogModeChange()"
+              class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs bg-white font-semibold text-slate-700 focus:outline-none focus:border-amber-500">
+              <option value="ALL">Semua Aktivitas Log</option>
+              <option value="DAILY_MEMBER">Log Harian Member (VALID)</option>
+              <option value="VALID_ALL">Hanya Kehadiran VALID (Semua Tgl)</option>
+            </select>
+          </div>
           <div>
             <label class="block text-[11px] font-semibold text-slate-500 mb-1">Cari No. ID / Nama di Log</label>
             <input type="text" id="filter-log-id" oninput="applyLogFilter()" placeholder="Ketik ID Kartu atau Nama..."
@@ -663,12 +672,34 @@
     // ==========================================
     // FILTER LOG KEHADIRAN & EXPORT EXCEL (.XLSX)
     // ==========================================
+    function handleLogModeChange() {
+      const mode = document.getElementById("filter-log-harian").value;
+      const startInput = document.getElementById("filter-log-start");
+      const endInput = document.getElementById("filter-log-end");
+
+      if (mode === "DAILY_MEMBER") {
+        const today = new Date().toISOString().split('T')[0];
+        if (!startInput.value && !endInput.value) {
+          startInput.value = today;
+          endInput.value = today;
+        }
+      }
+      applyLogFilter();
+    }
+
     function applyLogFilter() {
+      const mode = document.getElementById("filter-log-harian").value;
       const keyword = document.getElementById("filter-log-id").value.trim().toLowerCase();
       const startDate = document.getElementById("filter-log-start").value;
       const endDate = document.getElementById("filter-log-end").value;
 
       filteredLogs = allLogs.filter(l => {
+        const statusUpper = String(l.status || "").toUpperCase();
+        const matchMode =
+          mode === "ALL" ||
+          (mode === "DAILY_MEMBER" && statusUpper === "VALID") ||
+          (mode === "VALID_ALL" && statusUpper === "VALID");
+
         const matchKeyword = !keyword || 
           String(l.id_kartu).toLowerCase().includes(keyword) || 
           String(l.nama).toLowerCase().includes(keyword);
@@ -676,7 +707,7 @@
         const matchStart = !startDate || (l.tanggal_only && l.tanggal_only >= startDate);
         const matchEnd = !endDate || (l.tanggal_only && l.tanggal_only <= endDate);
 
-        return matchKeyword && matchStart && matchEnd;
+        return matchMode && matchKeyword && matchStart && matchEnd;
       });
 
       document.getElementById("log-count").innerText = filteredLogs.length;
@@ -684,6 +715,7 @@
     }
 
     function resetLogFilter() {
+      document.getElementById("filter-log-harian").value = "ALL";
       document.getElementById("filter-log-id").value = "";
       document.getElementById("filter-log-start").value = "";
       document.getElementById("filter-log-end").value = "";
