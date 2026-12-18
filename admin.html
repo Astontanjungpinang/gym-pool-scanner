@@ -11,62 +11,64 @@
   
   <!-- CSS KHUSUS MESIN THERMAL 58MM: PORTRAIT, TEPAT 1 HALAMAN, TENGAH & ATAS -->
  <style>
- @media print {
-  @page {
-    size: 58mm auto;
-    margin: 0mm !important;
-  }
-  html, body {
-    width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #ffffff !important;
-  }
-  body * {
-    visibility: hidden !important;
-  }
-  #thermal-print-area,
-  #thermal-print-area * {
-    visibility: visible !important;
-  }
-  #login-screen,
-  #edit-modal,
-  #admin-content,
-  nav,
-  main,
-  header,
-  footer {
-    display: none !important;
-  }
-  #thermal-print-area {
-    display: flex !important;
-    flex-direction: column;
-    align-items: center !important;
-    justify-content: center !important;
-    position: fixed !important;
-    inset: 0 auto auto 0 !important;
-    width: 100% !important;
-    min-height: 50mm !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    box-sizing: border-box !important;
-    background: #ffffff !important;
-  }
-  #thermal-print-area canvas {
-    display: none !important;
-  }
-  #thermal-print-area img {
-    display: block !important;
-    width: 20mm !important;
-    height: 20mm !important;
-    margin: 0 auto !important;
-    background: #ffffff !important;
-    filter: contrast(150%) !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-    image-rendering: crisp-edges;
-  }
-}
+ <style>
+    @media print {
+      @page {
+        size: 58mm auto;
+        margin: 0mm !important;
+      }
+      html, body {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+      body * {
+        visibility: hidden !important;
+      }
+      #thermal-print-area,
+      #thermal-print-area * {
+        visibility: visible !important;
+      }
+      #login-screen,
+      #edit-modal,
+      #admin-content,
+      nav,
+      main,
+      header,
+      footer {
+        display: none !important;
+      }
+      #thermal-print-area {
+        display: flex !important;
+        align-items: flex-start !important;
+        justify-content: center !important;
+        position: fixed !important;
+        inset: 0 auto auto 0 !important;
+        width: 100% !important;
+        height: 25mm !important;
+        max-height: 25mm !important;
+        margin: 0 !important;
+        padding: 2mm 0 0 0 !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+        background: #ffffff !important;
+      }
+      #thermal-print-area canvas {
+        display: none !important;
+      }
+      #thermal-print-area img {
+        display: block !important;
+        width: 18mm !important;
+        height: 18mm !important;
+        margin: 0 auto !important;
+        background: #ffffff !important;
+        filter: contrast(150%) !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        image-rendering: crisp-edges;
+      }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen">
