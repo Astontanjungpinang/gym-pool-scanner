@@ -11,35 +11,29 @@
   
   <!-- CSS KHUSUS MESIN THERMAL 58MM: PORTRAIT, TEPAT 1 HALAMAN, TENGAH & ATAS -->
  <style>
-    @media print {
-      @page {
-        size: 58mm 50mm;
-        margin: 0mm !important;
-      }
-      html, body {
-        width: 58mm !important;
-        height: 50mm !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        overflow: hidden !important;
-        background: #ffffff !important;
-      }
-      #login-screen,
-      #edit-modal,
-      #admin-content {
-        display: none !important;
-      }
-      #thermal-print-area {
-        display: flex !important;
-        align-items: center;
-        justify-content: center;
-        width: 58mm !important;
-        height: 50mm !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        box-sizing: border-box;
-        background: #ffffff !important;
-      }
+   @media print {
+  @page {
+    size: 58mm auto;
+    margin: 0mm !important;
+  }
+  html, body {
+    width: 58mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+  #thermal-print-area {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 58mm !important;
+    min-height: 50mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+    background: #ffffff !important;
+  }
+}
       #thermal-print-area canvas {
         display: none !important;
       }
