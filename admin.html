@@ -355,7 +355,10 @@
     // 1. PASSWORD ADMIN / ACCOUNTING
     const ADMIN_PASSWORD = "Cameo_2026";
 
-    // 2. URL WEB APP APPS SCRIPT ANDA
+    // 2. KUNCI API ADMIN (HARUS SAMA DENGAN ADMIN_API_KEY DI Code.gs)
+    const ADMIN_API_KEY = "CAMEO_KEY_CHANGE_ME_2026";
+
+    // 3. URL WEB APP APPS SCRIPT ANDA
     const API_URL = "https://script.google.com/macros/s/AKfycbym4vOOgZt4pkFO8K2UzooZWuBCMes9ElWkW9YiWNVYY0U4B_-utLjtIbLIZAUJjG1njA/exec";
     
     let allMembers = [];
@@ -442,21 +445,32 @@
     }
 
     async function loadData() {
-      const resM = await fetch(`${API_URL}?action=getMembers`);
+      const encodedKey = encodeURIComponent(ADMIN_API_KEY);
+      const resM = await fetch(`${API_URL}?action=getMembers&key=${encodedKey}`);
       const jsonM = await resM.json();
-      allMembers = jsonM.data || [];
+      if (jsonM.status === "error") {
+        alert("Akses data member ditolak: " + (jsonM.message || "Unauthorized"));
+        allMembers = [];
+      } else {
+        allMembers = jsonM.data || [];
+      }
       applyMemberFilter();
 
-      const resL = await fetch(`${API_URL}?action=getLogs`);
+      const resL = await fetch(`${API_URL}?action=getLogs&key=${encodedKey}`);
       const jsonL = await resL.json();
-      allLogs = (jsonL.data || []).map(item => {
-        const parsed = formatWaktuScan(item.waktu);
-        return {
-          ...item,
-          waktu_formatted: parsed.display,
-          tanggal_only: parsed.dateOnly
-        };
-      });
+      if (jsonL.status === "error") {
+        alert("Akses log ditolak: " + (jsonL.message || "Unauthorized"));
+        allLogs = [];
+      } else {
+        allLogs = (jsonL.data || []).map(item => {
+          const parsed = formatWaktuScan(item.waktu);
+          return {
+            ...item,
+            waktu_formatted: parsed.display,
+            tanggal_only: parsed.dateOnly
+          };
+        });
+      }
       applyLogFilter();
     }
 
@@ -640,6 +654,7 @@
 
       const payload = {
         action: "updateMember",
+        admin_key: ADMIN_API_KEY,
         id_kartu: document.getElementById("edit-id-kartu").value,
         nama: document.getElementById("edit-nama").value.trim(),
         kategori: document.getElementById("edit-kategori").value,
@@ -648,10 +663,15 @@
         expired_date: document.getElementById("edit-expired-date").value
       };
 
-      await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
+      const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
+      const json = await res.json();
 
       btn.innerText = "Simpan Perubahan";
       btn.disabled = false;
+      if (json.status === "error") {
+        alert("Gagal memperbarui data: " + (json.message || "Unauthorized"));
+        return;
+      }
       closeEditModal();
       loadData();
       alert("Data member berhasil diperbarui! Stiker QR lama tetap dapat digunakan.");
@@ -661,10 +681,15 @@
       const konfirmasi = confirm(`Yakin ingin menghapus member:\nID Kartu: ${idKartu}\nNama: ${nama}\n\n(Gunakan hapus hanya jika salah input No. ID Kartu Fisik)`);
       if (!konfirmasi) return;
 
-      await fetch(API_URL, {
+      const res = await fetch(API_URL, {
         method: "POST",
-        body: JSON.stringify({ action: "deleteMember", id_kartu: idKartu })
+        body: JSON.stringify({ action: "deleteMember", admin_key: ADMIN_API_KEY, id_kartu: idKartu })
       });
+      const json = await res.json();
+      if (json.status === "error") {
+        alert("Gagal menghapus data: " + (json.message || "Unauthorized"));
+        return;
+      }
 
       loadData();
     }
@@ -800,6 +825,7 @@
 
       const payload = {
         action: "addMember",
+        admin_key: ADMIN_API_KEY,
         id_kartu: idKartu,
         nama: document.getElementById('nama').value.trim(),
         kategori: document.getElementById('kategori').value,
@@ -809,12 +835,18 @@
         qr_token: qrToken
       };
 
-      await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
+      const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
+      const json = await res.json();
       
       e.target.reset();
       setDefaultDates();
       btn.innerText = "+ Simpan & Print QR Thermal";
       btn.disabled = false;
+
+      if (json.status === "error") {
+        alert("Gagal menyimpan member: " + (json.message || "Unauthorized"));
+        return;
+      }
       
       loadData();
       printThermalQR(qrToken);
